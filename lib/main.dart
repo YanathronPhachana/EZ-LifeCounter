@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'controllers/game_controller.dart';
 import 'controllers/game_scope.dart';
@@ -18,119 +19,153 @@ class BuddyFightLifeCounterApp extends StatefulWidget {
 class _BuddyFightLifeCounterAppState extends State<BuddyFightLifeCounterApp> {
   final GameController _gameController = GameController();
 
-  ThemeData _buildTheme(String themeMode) {
-    if (themeMode == 'dark') {
-      return ThemeData(
-        useMaterial3: true,
-        brightness: Brightness.dark,
-        scaffoldBackgroundColor: const Color(0xFF121212),
-        colorScheme: const ColorScheme.dark(
-          primary: Color(0xFF388AF6),
-          secondary: Color(0xFF00C853),
-          surface: Color(0xFF1E1E1E),
-          onSurface: Color(0xFFEDEDED),
-        ),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFF121212),
-          foregroundColor: Color(0xFFEDEDED),
-          elevation: 0,
-          scrolledUnderElevation: 0,
-        ),
-        cardTheme: CardThemeData(
-          color: const Color(0xFF1E1E1E),
-          elevation: 0,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-        ),
-        dialogTheme: DialogThemeData(
-          backgroundColor: const Color(0xFF1E1E1E),
-          surfaceTintColor: Colors.transparent,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        ),
-        dividerTheme: const DividerThemeData(
-          color: Color(0xFF2C2C2C),
-          thickness: 1,
-        ),
-      );
-    } else if (themeMode == 'gray') {
-      return ThemeData(
-        useMaterial3: true,
-        brightness: Brightness.dark,
-        scaffoldBackgroundColor: const Color(0xFF2F3640),
-        colorScheme: const ColorScheme.dark(
-          primary: Color(0xFF4A90E2),
-          secondary: Color(0xFF2ECC71),
-          surface: Color(0xFF38414E),
-          onSurface: Color(0xFFF5F6FA),
-        ),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFF2F3640),
-          foregroundColor: Color(0xFFF5F6FA),
-          elevation: 0,
-          scrolledUnderElevation: 0,
-        ),
-        cardTheme: CardThemeData(
-          color: const Color(0xFF38414E),
-          elevation: 0,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-        ),
-        dialogTheme: DialogThemeData(
-          backgroundColor: const Color(0xFF38414E),
-          surfaceTintColor: Colors.transparent,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        ),
-        dividerTheme: const DividerThemeData(
-          color: Color(0xFF475364),
-          thickness: 1,
-        ),
-      );
-    } else {
-      // Clean Minimalist Light theme
-      return ThemeData(
-        useMaterial3: true,
-        brightness: Brightness.light,
-        scaffoldBackgroundColor: const Color(0xFFF8F9FA),
-        colorScheme: const ColorScheme.light(
-          primary: Color(0xFF2563EB),
-          secondary: Color(0xFF10B981),
-          surface: Colors.white,
-          onSurface: Color(0xFF1E293B),
-        ),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFFF8F9FA),
-          foregroundColor: Color(0xFF0F172A),
-          elevation: 0,
-          scrolledUnderElevation: 0,
-        ),
-        cardTheme: CardThemeData(
-          color: Colors.white,
-          elevation: 0,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-        ),
-        dialogTheme: DialogThemeData(
-          backgroundColor: Colors.white,
-          surfaceTintColor: Colors.transparent,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        ),
-        dividerTheme: const DividerThemeData(
-          color: Color(0xFFE2E8F0),
-          thickness: 1,
-        ),
-      );
-    }
+  static final SnackBarThemeData _snackBarTheme = SnackBarThemeData(
+    behavior: SnackBarBehavior.floating,
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+  );
+
+  static const PageTransitionsTheme _fastPageTransitions = PageTransitionsTheme(
+    builders: {
+      TargetPlatform.android: ZoomPageTransitionsBuilder(),
+      TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+      TargetPlatform.windows: ZoomPageTransitionsBuilder(),
+      TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+      TargetPlatform.linux: ZoomPageTransitionsBuilder(),
+    },
+  );
+
+  // Pre-built static themes: zero ThemeData allocations during gameplay
+  static final ThemeData _darkTheme = ThemeData(
+    useMaterial3: true,
+    brightness: Brightness.dark,
+    splashFactory: InkRipple.splashFactory,
+    pageTransitionsTheme: _fastPageTransitions,
+    scaffoldBackgroundColor: const Color(0xFF0D0F14),
+    colorScheme: const ColorScheme.dark(
+      primary: Color(0xFF3B82F6),
+      secondary: Color(0xFF10B981),
+      surface: Color(0xFF171B24),
+      onSurface: Color(0xFFF1F5F9),
+    ),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Color(0xFF0D0F14),
+      foregroundColor: Color(0xFFF1F5F9),
+      elevation: 0,
+      scrolledUnderElevation: 0,
+    ),
+    cardTheme: CardThemeData(
+      color: const Color(0xFF171B24),
+      elevation: 0,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: const Color(0xFF1A1E28),
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+    ),
+    dividerTheme: const DividerThemeData(
+      color: Color(0xFF262C3A),
+      thickness: 1,
+    ),
+    snackBarTheme: _snackBarTheme,
+  );
+
+  static final ThemeData _grayTheme = ThemeData(
+    useMaterial3: true,
+    brightness: Brightness.dark,
+    splashFactory: InkRipple.splashFactory,
+    pageTransitionsTheme: _fastPageTransitions,
+    scaffoldBackgroundColor: const Color(0xFF232934),
+    colorScheme: const ColorScheme.dark(
+      primary: Color(0xFF60A5FA),
+      secondary: Color(0xFF34D399),
+      surface: Color(0xFF2E3644),
+      onSurface: Color(0xFFF8FAFC),
+    ),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Color(0xFF232934),
+      foregroundColor: Color(0xFFF8FAFC),
+      elevation: 0,
+      scrolledUnderElevation: 0,
+    ),
+    cardTheme: CardThemeData(
+      color: const Color(0xFF2E3644),
+      elevation: 0,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: const Color(0xFF2E3644),
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+    ),
+    dividerTheme: const DividerThemeData(
+      color: Color(0xFF3E495B),
+      thickness: 1,
+    ),
+    snackBarTheme: _snackBarTheme,
+  );
+
+  static final ThemeData _lightTheme = ThemeData(
+    useMaterial3: true,
+    brightness: Brightness.light,
+    splashFactory: InkRipple.splashFactory,
+    pageTransitionsTheme: _fastPageTransitions,
+    scaffoldBackgroundColor: const Color(0xFFF3F5F9),
+    colorScheme: const ColorScheme.light(
+      primary: Color(0xFF2563EB),
+      secondary: Color(0xFF10B981),
+      surface: Colors.white,
+      onSurface: Color(0xFF0F172A),
+    ),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Color(0xFFF3F5F9),
+      foregroundColor: Color(0xFF0F172A),
+      elevation: 0,
+      scrolledUnderElevation: 0,
+    ),
+    cardTheme: CardThemeData(
+      color: Colors.white,
+      elevation: 0,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: Colors.white,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+    ),
+    dividerTheme: const DividerThemeData(
+      color: Color(0xFFE2E8F0),
+      thickness: 1,
+    ),
+    snackBarTheme: _snackBarTheme,
+  );
+
+  static ThemeData _resolveTheme(String themeMode) {
+    if (themeMode == 'dark') return _darkTheme;
+    if (themeMode == 'gray') return _grayTheme;
+    return _lightTheme;
+  }
+
+  @override
+  void dispose() {
+    _gameController.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return GameScope(
       controller: _gameController,
-      child: ListenableBuilder(
-        listenable: _gameController,
-        builder: (context, child) {
+      child: ValueListenableBuilder<String>(
+        valueListenable: _gameController.themeModeNotifier,
+        child: const HomeScreen(),
+        builder: (context, themeMode, homeChild) {
           return MaterialApp(
             title: 'Buddy Fight Life Counter',
             debugShowCheckedModeBanner: false,
-            theme: _buildTheme(_gameController.themeMode),
-            home: const HomeScreen(),
+            theme: _resolveTheme(themeMode),
+            themeAnimationDuration: const Duration(milliseconds: 140),
+            home: homeChild,
           );
         },
       ),

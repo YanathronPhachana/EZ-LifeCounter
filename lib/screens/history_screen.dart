@@ -10,21 +10,32 @@ class HistoryScreen extends StatelessWidget {
     final history = controller.history;
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
+    final cardBg = theme.cardTheme.color ?? theme.colorScheme.surface;
+    final subtleBorder = isDark
+        ? Colors.white.withValues(alpha: 0.09)
+        : const Color(0xFFE2E8F0);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('ประวัติการเล่น'),
+        title: const Text(
+          'ประวัติการเล่น',
+          style: TextStyle(fontWeight: FontWeight.w800),
+        ),
         actions: [
           if (history.isNotEmpty)
             IconButton(
-              icon: const Icon(Icons.delete_outline),
+              icon: const Icon(Icons.delete_outline_rounded),
               tooltip: 'ล้างประวัติ',
               onPressed: () {
                 showDialog(
                   context: context,
                   builder: (ctx) => AlertDialog(
-                    title: const Text('ล้างประวัติการเล่น?'),
-                    content: const Text('คุณต้องการลบประวัติการเล่นทั้งหมดหรือไม่?'),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+                    title: const Text(
+                      'ล้างประวัติการเล่น?',
+                      style: TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                    content: const Text('คุณต้องการลบประวัติการเล่นทั้งหมดในรอบนี้หรือไม่?'),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(ctx),
@@ -35,8 +46,15 @@ class HistoryScreen extends StatelessWidget {
                           controller.clearHistory();
                           Navigator.pop(ctx);
                         },
-                        style: ElevatedButton.styleFrom(backgroundColor: Colors.redAccent),
-                        child: const Text('ล้างประวัติ'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.redAccent,
+                          foregroundColor: Colors.white,
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        ),
+                        child: const Text(
+                          'ล้างประวัติ',
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
                       ),
                     ],
                   ),
@@ -51,15 +69,15 @@ class HistoryScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.all(22),
                     decoration: BoxDecoration(
-                      color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.05),
+                      color: theme.colorScheme.primary.withValues(alpha: 0.10),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
                       Icons.history_toggle_off_rounded,
-                      size: 64,
-                      color: isDark ? Colors.grey[600] : Colors.grey[400],
+                      size: 60,
+                      color: theme.colorScheme.primary.withValues(alpha: 0.75),
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -67,8 +85,8 @@ class HistoryScreen extends StatelessWidget {
                     'ยังไม่มีประวัติการเล่นในรอบนี้',
                     style: TextStyle(
                       fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: isDark ? Colors.grey[400] : Colors.grey[600],
+                      fontWeight: FontWeight.w700,
+                      color: isDark ? Colors.grey[300] : const Color(0xFF334155),
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -76,7 +94,7 @@ class HistoryScreen extends StatelessWidget {
                     'ประวัติจะแสดงเมื่อมีการเปลี่ยนแปลงแต้มหรือทอยลูกเต๋า',
                     style: TextStyle(
                       fontSize: 13,
-                      color: isDark ? Colors.grey[600] : Colors.grey[500],
+                      color: isDark ? Colors.grey[500] : Colors.grey[600],
                     ),
                   ),
                 ],
@@ -89,21 +107,23 @@ class HistoryScreen extends StatelessWidget {
               itemBuilder: (context, index) {
                 final item = history[index];
                 final isPositive = item.change > 0;
-                final isReset = item.change == 0;
+                final isDiceOrNeutral = item.change == 0;
+
+                final badgeColor = isDiceOrNeutral
+                    ? Colors.amber
+                    : (isPositive ? const Color(0xFF10B981) : const Color(0xFFEF4444));
 
                 return Container(
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                   decoration: BoxDecoration(
-                    color: isDark ? const Color(0xFF1E1E1E) : Colors.white,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: isDark ? const Color(0xFF2C2C2C) : const Color(0xFFE2E8F0),
-                      width: 1,
-                    ),
+                    color: cardBg,
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(color: subtleBorder, width: 1.2),
                     boxShadow: [
                       BoxShadow(
-                        color: (isDark ? Colors.black : const Color(0xFF64748B)).withValues(alpha: isDark ? 0.2 : 0.04),
-                        blurRadius: 6,
+                        color: (isDark ? Colors.black : const Color(0xFF64748B))
+                            .withValues(alpha: isDark ? 0.20 : 0.04),
+                        blurRadius: 8,
                         offset: const Offset(0, 2),
                       ),
                     ],
@@ -112,27 +132,23 @@ class HistoryScreen extends StatelessWidget {
                     children: [
                       // Leading Icon Badge
                       Container(
-                        width: 40,
-                        height: 40,
+                        width: 42,
+                        height: 42,
                         decoration: BoxDecoration(
-                          color: isReset
-                              ? Colors.amber.withValues(alpha: 0.15)
-                              : isPositive
-                                  ? Colors.green.withValues(alpha: 0.15)
-                                  : Colors.red.withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(12),
+                          color: badgeColor.withValues(alpha: 0.15),
+                          borderRadius: BorderRadius.circular(13),
+                          border: Border.all(
+                            color: badgeColor.withValues(alpha: 0.30),
+                            width: 1,
+                          ),
                         ),
                         child: Icon(
-                          isReset
+                          isDiceOrNeutral
                               ? Icons.casino_outlined
                               : isPositive
-                                  ? Icons.arrow_upward_rounded
-                                  : Icons.arrow_downward_rounded,
-                          color: isReset
-                              ? Colors.amber[700]
-                              : isPositive
-                                  ? Colors.green[600]
-                                  : Colors.red[600],
+                                  ? Icons.trending_up_rounded
+                                  : Icons.trending_down_rounded,
+                          color: badgeColor,
                           size: 20,
                         ),
                       ),
@@ -145,7 +161,7 @@ class HistoryScreen extends StatelessWidget {
                           children: [
                             Text(
                               item.playerName,
-                              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+                              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
                             ),
                             const SizedBox(height: 2),
                             Text(
@@ -164,9 +180,11 @@ class HistoryScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2.5),
                             decoration: BoxDecoration(
-                              color: isDark ? const Color(0xFF2A2A2A) : const Color(0xFFF1F5F9),
+                              color: isDark
+                                  ? Colors.white.withValues(alpha: 0.06)
+                                  : const Color(0xFFF1F5F9),
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
@@ -178,14 +196,14 @@ class HistoryScreen extends StatelessWidget {
                               ),
                             ),
                           ),
-                          if (!isReset) ...[
-                            const SizedBox(height: 4),
+                          if (!isDiceOrNeutral) ...[
+                            const SizedBox(height: 5),
                             Text(
                               'เหลือ ${item.resultingLife}',
                               style: TextStyle(
                                 fontWeight: FontWeight.w800,
-                                fontSize: 14,
-                                color: isPositive ? Colors.green[600] : Colors.red[600],
+                                fontSize: 13.5,
+                                color: badgeColor,
                               ),
                             ),
                           ],
