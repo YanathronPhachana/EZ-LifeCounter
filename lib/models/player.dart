@@ -5,12 +5,14 @@ class Player {
   String name;
   Color color;
   int startingLife;
+  String pattern;
 
   Player({
     required this.id,
     required this.name,
     required this.color,
     this.startingLife = 10,
+    this.pattern = 'none',
   });
 
   Player copyWith({
@@ -18,12 +20,14 @@ class Player {
     String? name,
     Color? color,
     int? startingLife,
+    String? pattern,
   }) {
     return Player(
       id: id ?? this.id,
       name: name ?? this.name,
       color: color ?? this.color,
       startingLife: startingLife ?? this.startingLife,
+      pattern: pattern ?? this.pattern,
     );
   }
 }

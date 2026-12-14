@@ -44,7 +44,7 @@ class _DiceDialogState extends State<DiceDialog> with SingleTickerProviderStateM
     _diceType = widget.initialDiceType;
     _animController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 900),
+      duration: const Duration(milliseconds: 600),
     );
     _roll();
   }
@@ -76,13 +76,13 @@ class _DiceDialogState extends State<DiceDialog> with SingleTickerProviderStateM
 
     int tickCount = 0;
     _rollTimer?.cancel();
-    _rollTimer = Timer.periodic(const Duration(milliseconds: 60), (timer) {
+    _rollTimer = Timer.periodic(const Duration(milliseconds: 50), (timer) {
       tickCount++;
       setState(() {
         _currentValue = random.nextInt(max) + 1;
       });
 
-      if (tickCount >= 14) {
+      if (tickCount >= 10) {
         timer.cancel();
         final finalRandom = _createSecureRandom();
         setState(() {
@@ -97,10 +97,11 @@ class _DiceDialogState extends State<DiceDialog> with SingleTickerProviderStateM
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
+    final dialogBg = theme.dialogTheme.backgroundColor ?? (isDark ? const Color(0xFF1A1E28) : Colors.white);
 
     return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-      backgroundColor: isDark ? const Color(0xFF1E1E1E) : Colors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+      backgroundColor: dialogBg,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
         child: Column(
@@ -181,6 +182,7 @@ class _DiceDialogState extends State<DiceDialog> with SingleTickerProviderStateM
                           width: 140,
                           height: 140,
                           fit: BoxFit.contain,
+                          gaplessPlayback: true,
                         ),
                         Positioned.fill(
                           child: Center(
@@ -208,6 +210,7 @@ class _DiceDialogState extends State<DiceDialog> with SingleTickerProviderStateM
                     width: 130,
                     height: 130,
                     fit: BoxFit.contain,
+                    gaplessPlayback: true,
                   );
                 }
 
